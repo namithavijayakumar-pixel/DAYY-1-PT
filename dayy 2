@@ -1,0 +1,44 @@
+Question 1
+leet code 53
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        for(int i = 0; i < nums.length; i++) {
+            sum = sum + nums[i];
+
+            if(sum > maxSum) {
+                maxSum = sum;
+            }
+            if(sum < 0){
+                sum = 0;
+            }
+        }
+        return maxSum;
+    }
+}
+
+
+
+
+question 2 
+leet code 169
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int count=0;
+        int candidate=0;
+        for(int i=0;i<nums.length;i++){
+            if(count==0){
+                candidate=nums[i];
+            }
+            if (nums[i]==candidate){
+                count++;
+            }
+            else{
+                count--;
+            }
+        }
+         return candidate;       
+    }
+}
