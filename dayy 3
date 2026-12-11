@@ -31,7 +31,7 @@ class Solution {
 }
 
 
-    Question 3
+Question 3
 leet code 206
 class Solution {
     public ListNode reverseList(ListNode head) {
@@ -45,5 +45,26 @@ class Solution {
         }
         return prev;
         
+    }
+}
+
+Question no 4
+leet code  141
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head;
+        ListNode fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
