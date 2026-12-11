@@ -1,4 +1,4 @@
-question no 1
+Question no 1
 leet code 796
 class Solution {
     public boolean rotateString(String s, String goal) {
@@ -12,7 +12,7 @@ class Solution {
     }
 }
 
-question no 2
+Question no 2
 leet code  392
 class Solution {
     public boolean isSubsequence(String s, String t) {
