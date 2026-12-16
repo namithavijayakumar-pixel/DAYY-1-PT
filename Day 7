@@ -1,1 +1,120 @@
+Question - 1
+Subset 
+LeetCode 78 
+class Solution {
 
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList){
+        // adding the sublist into the ans list
+        ans.add(new ArrayList<>(subList));
+        for(int i = index; i < nums.length; i++) {
+            // adding the current data into the sublist
+            subList.add(nums[i]);
+            // calling a recursive call for the complete array 
+            subsetFunc(nums, ans, i + 1, subList);
+            // backtracking to check the notpick posibility means removing the last data
+            subList.remove(subList.size() - 1);
+        }
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+
+Question - 2
+Subset II
+Leetcode 90 
+class Solution {
+
+    public static void subsetFunc(int[] nums, List<List<Integer>> ans, int index, List<Integer> subList) {
+
+        ans.add(new ArrayList<>(subList));
+
+        for (int i = index; i < nums.length; i++) {
+
+            if(i > index && nums[i] == nums[i - 1]){
+                continue;
+            }
+
+            subList.add(nums[i]);
+
+            subsetFunc(nums, ans, i + 1, subList);
+
+            subList.remove(subList.size() - 1);
+
+        }
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
+        subsetFunc(nums, ans, 0, new ArrayList<>());
+        return ans;
+    }
+}
+
+Question - 3
+Coin Change
+LeetCode 322
+TLE approach recursion
+class Solution {
+
+    public static int minCoins(int[] coins, int amount) {
+        // base condition 
+        if(amount == 0) return 0;
+        if(amount < 0) return Integer.MAX_VALUE;
+        // choice diagram 
+        int minimum = Integer.MAX_VALUE;
+        for (int i = 0; i < coins.length; i++) {
+            int NumberOfRecursiveCall = minCoins(coins, amount - coins[i]);
+
+            if (NumberOfRecursiveCall != Integer.MAX_VALUE) {
+                minimum = Math.min(NumberOfRecursiveCall + 1, minimum);
+            }
+        }
+        return minimum;
+    }
+
+    public int coinChange(int[] coins, int amount) {
+            int NumberOfRecursiveCall = minCoins(coins, amount);
+            return (NumberOfRecursiveCall == Integer.MAX_VALUE) ? -1 : NumberOfRecursiveCall;
+    }
+}
+
+Question - 4
+Combination sum 
+LeetCode 39 
+class Solution {
+    public static void recursiveFunc(int[] candidates, int target, int index, List<List<Integer>> ans,
+            List<Integer> subList) {
+        // base condition 
+
+        if (target == 0) {
+            ans.add(new ArrayList<>(subList));
+            return;
+        }
+
+        if (index == candidates.length || target < 0) {
+            return;
+        }
+
+        // choice diagram 
+        // pick the first data u r standing on 
+        subList.add(candidates[index]);
+        // subtract it value from target and keep doing this thing
+        recursiveFunc(candidates, target - candidates[index], index, ans, subList);
+        // then backtrack to check other possibility
+        subList.remove(subList.size() - 1);
+        // move to the next index
+        recursiveFunc(candidates, target, index + 1, ans, subList);
+    }
+
+    public List<List<Integer>> combinationSum(int[] candidates, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        recursiveFunc(candidates, target, 0, ans, new ArrayList<>());
+        return ans;
+}
+}
+    
