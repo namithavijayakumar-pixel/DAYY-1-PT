@@ -1,0 +1,100 @@
+Question - 1
+Flood Fill 
+LeetCode - 733
+class Solution {
+
+    public void dfs(int[][] image, int sr, int sc, int color, int curr) {
+        // base condition 
+        if(sr < 0 || sr >= image.length || sc < 0 || sc >= image[0].length) return;
+        // logic 
+        if(curr != image[sr][sc]) return;
+        // check in all 4 directions 
+        image[sr][sc] = color;
+        dfs(image, sr - 1, sc, color, curr);
+        dfs(image, sr + 1, sc, color, curr);
+        dfs(image, sr, sc + 1, color, curr);
+        dfs(image, sr, sc - 1, color, curr);
+    }
+
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+        if(image[sr][sc] == color) return image;
+        dfs(image, sr, sc, color, image[sr][sc]);
+        return image;
+    }
+}
+
+Question - 2
+Fibonaaci series 
+LeetCode - 509
+Memoization 
+class Solution {
+
+    public static int fibonacciFunc(int[] dp, int n) {
+        // base condition 
+        if (n == 0)
+            return 0;
+        if (n == 1)
+            return 1;
+        // logic 
+        if (dp[n] != -1) {
+            return dp[n];
+        }
+        int ans = fibonacciFunc(dp, n - 1) + fibonacciFunc(dp, n - 2);
+        return dp[n] = ans;
+    }
+
+    public int fib(int n) {
+        int[] dp = new int[n + 1];
+        Arrays.fill(dp, -1);
+        return fibonacciFunc(dp, n);
+    }
+}
+
+Tabulation 
+class Solution {
+
+    public int fib(int n) {
+
+        if(n == 0) return 0;
+        if(n == 1) return 1;
+
+        int[] dp = new int[n + 1];
+        dp[0] = 0;
+        dp[1] = 1;
+
+        for (int i = 2; i <= n; i++) {
+            dp[i] = dp[i - 1] + dp[i - 2];
+        }
+        return dp[n];
+    }
+}
+
+Space Optimization 
+class Solution {
+
+    public int fib(int n) {
+
+        if(n == 0) return 0;
+        if(n == 1) return 1;
+
+        int prev2 = 0;
+        int prev1 = 1;
+
+        for (int i = 2; i <= n; i++) {
+            int curr = prev2  + prev1;
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        return prev1;
+    }
+}
+
+System Design resources
+https://www.designgurus.io/
+https://www.hellointerview.com/dashboard
+https://bytebytego.com/
+https://github.com/donnemartin/system-design-primer
+https://www.karanpratapsingh.com/courses/system-design
+https://www.hellointerview.com/
+https://codewitharyan.com/
+https://youtube.com/playlist?list=PLRtLu6rCuAlkO-HiER3AKoKkSG5DPp9TX&si=dHsxnWEgBOWRyND_
